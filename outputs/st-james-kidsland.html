@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>St James CE Primary — Learn, Play & Shine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E84545;          /* kidsland red */
+    --red-dark:#C73838;
+    --mustard:#F2C94C;
+    --mustard-soft:#FBEFC9;
+    --pink:#F8C4C0;
+    --pink-soft:#FCE4E2;
+    --blue:#B8DCEB;
+    --blue-soft:#E2F1F8;
+    --mint:#C8E6C5;
+    --mint-soft:#E8F4E6;
+    --lilac:#D9CFEB;
+    --lilac-soft:#EFE9F7;
+    --cream:#FBF6EC;        /* warm beige background */
+    --cream-deep:#F4ECDC;
+    --ink:#1E1B2C;
+    --ink-soft:#5A5670;
+    --white:#ffffff;
+    --shadow:0 14px 40px -16px rgba(30,27,44,.18);
+    --shadow-lg:0 30px 70px -24px rgba(30,27,44,.28);
+    --radius:28px;
+    --radius-lg:40px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    color:var(--ink);background:var(--cream);
+    line-height:1.65;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:800;line-height:1.05;color:var(--ink);letter-spacing:-0.02em}
+  h1{font-size:clamp(2.8rem,6.5vw,5.6rem)}
+  h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+  h3{font-size:1.5rem;font-weight:700}
+  p{color:var(--ink-soft);font-size:1.02rem}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1280px;margin:0 auto;padding:0 28px}
+  section{padding:110px 0;position:relative}
+
+  /* Decorative squiggle */
+  .squiggle{display:block;width:120px;height:14px;margin:18px auto 0}
+  .squiggle path{stroke:var(--red);stroke-width:3.5;fill:none;stroke-linecap:round}
+  .eyebrow{
+    display:inline-block;font-family:'Fraunces',serif;
+    color:var(--red);font-weight:700;font-style:italic;
+    font-size:1.05rem;margin-bottom:14px;
+  }
+  .eyebrow::before{content:"✦ ";font-style:normal}
+  .eyebrow::after{content:" ✦";font-style:normal}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:18px 32px;border-radius:999px;font-weight:700;font-size:1rem;
+    transition:all .25s ease;cursor:pointer;border:none;font-family:inherit;
+  }
+  .btn-red{background:var(--red);color:white}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(232,69,69,.45)}
+  .btn-ink{background:var(--ink);color:white}
+  .btn-ink:hover{background:#000;transform:translateY(-3px)}
+  .btn-outline{background:white;color:var(--ink);border:2px solid var(--ink)}
+  .btn-outline:hover{background:var(--ink);color:white;transform:translateY(-3px)}
+  .arrow-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--red);font-weight:700;border-bottom:2px solid var(--red);
+    padding-bottom:2px;
+  }
+  .arrow-pill:hover{gap:14px;transition:gap .2s}
+
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(14px)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;max-width:1280px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:14px;font-family:'Fraunces',serif;font-weight:800;font-size:1.35rem}
+  .logo-mark{
+    width:54px;height:54px;border-radius:18px;
+    background:var(--red);display:grid;place-items:center;color:white;
+    transform:rotate(-6deg);
+  }
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{font-weight:600;color:var(--ink)}
+  .nav-links a:not(.btn):hover{color:var(--red)}
+  .hamburger{display:none;background:none;border:none;width:48px;height:48px;cursor:pointer}
+  .hamburger span{display:block;width:26px;height:3px;background:var(--ink);margin:5px auto;border-radius:2px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:50px 0 80px;position:relative;overflow:hidden}
+  .hero-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;position:relative}
+  .hero h1{margin:14px 0 28px}
+  .hero h1 .underline{
+    position:relative;display:inline-block;color:var(--red);
+  }
+  .hero h1 .underline svg{
+    position:absolute;left:0;right:0;bottom:-14px;width:100%;height:18px;
+  }
+  .hero .lede{font-size:1.18rem;max-width:520px;margin-bottom:32px;color:var(--ink-soft)}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* Hero illustration scene */
+  .hero-scene{position:relative;aspect-ratio:1/1;max-width:560px;margin-left:auto}
+  .hero-circle{
+    position:absolute;inset:5% 5%;background:var(--red);border-radius:50%;
+  }
+  .hero-circle::before{
+    content:"";position:absolute;inset:8%;border:3px dashed rgba(255,255,255,.4);border-radius:50%;
+    animation:slowspin 30s linear infinite;
+  }
+  @keyframes slowspin{to{transform:rotate(360deg)}}
+  .hero-kid{position:absolute;inset:0;display:grid;place-items:center}
+  .float-thing{position:absolute;animation:bob 4s ease-in-out infinite}
+  .float-thing.fa{top:6%;left:-4%;animation-delay:.2s}
+  .float-thing.fb{top:-2%;right:8%;animation-delay:.8s}
+  .float-thing.fc{bottom:8%;left:-8%;animation-delay:1.2s}
+  .float-thing.fd{bottom:0;right:-6%;animation-delay:1.6s}
+  .float-thing.fe{top:42%;right:-12%;animation-delay:2s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(4deg)}}
+  .star-doodle{
+    position:absolute;color:var(--mustard);
+    animation:slowspin 14s linear infinite;
+  }
+  .star-doodle.s1{top:8%;right:4%;width:46px;height:46px}
+  .star-doodle.s2{bottom:14%;right:18%;width:32px;height:32px;color:var(--red)}
+
+  /* Marquee */
+  .marquee{
+    background:var(--ink);color:var(--cream);padding:22px 0;
+    overflow:hidden;white-space:nowrap;
+  }
+  .marquee-track{display:inline-flex;gap:60px;animation:slide 30s linear infinite;font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;font-style:italic;align-items:center}
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track .dot{width:12px;height:12px;background:var(--mustard);border-radius:50%;display:inline-block}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- PROGRAMS ---------- */
+  .programs-head{text-align:center;margin-bottom:60px}
+  .programs-head h2 span{display:block}
+  .programs-head h2 .accent{color:var(--red);font-style:italic}
+  .programs-head p{max-width:560px;margin:24px auto 0}
+  .programs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .prog-card{
+    background:white;border-radius:var(--radius);padding:30px 26px;
+    transition:transform .35s ease, box-shadow .35s ease;cursor:pointer;
+    border:2px solid transparent;position:relative;overflow:hidden;
+  }
+  .prog-card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:var(--shadow-lg);border-color:var(--red)}
+  .prog-card .illus{
+    width:100%;aspect-ratio:1/.9;border-radius:22px;
+    display:grid;place-items:center;margin-bottom:22px;
+  }
+  .prog-card.c1 .illus{background:var(--pink-soft)}
+  .prog-card.c2 .illus{background:var(--blue-soft)}
+  .prog-card.c3 .illus{background:var(--mustard-soft)}
+  .prog-card.c4 .illus{background:var(--mint-soft)}
+  .prog-card.c5 .illus{background:var(--lilac-soft)}
+  .prog-card.c6 .illus{background:var(--pink-soft)}
+  .prog-card.c7 .illus{background:var(--blue-soft)}
+  .prog-card.c8 .illus{background:var(--mustard-soft)}
+  .prog-card h3{margin-bottom:10px}
+  .prog-card p{font-size:.95rem;margin-bottom:14px}
+
+  /* ---------- WHY MATTERS ---------- */
+  .why-section{background:var(--cream-deep);position:relative;overflow:hidden}
+  .why-section::before{
+    content:"";position:absolute;width:600px;height:600px;
+    background:var(--mustard);border-radius:50%;opacity:.25;
+    top:-200px;right:-200px;
+  }
+  .why-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center;position:relative}
+  .why-visual{position:relative;aspect-ratio:1/1}
+  .why-circle{position:absolute;inset:0;background:var(--mustard);border-radius:50%;display:grid;place-items:center}
+  .cow-illus{width:78%;height:auto}
+  .why-visual .float-thing.cow1{top:4%;right:4%;animation-delay:.5s}
+  .why-visual .float-thing.cow2{bottom:-2%;left:-2%;animation-delay:1.2s}
+  .why-content h2 span{color:var(--red);font-style:italic;display:block}
+  .why-content p{margin:22px 0 30px;font-size:1.05rem}
+
+  .stats-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:30px;
+    margin-top:70px;padding-top:60px;border-top:2px dashed rgba(30,27,44,.15);position:relative;
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.6rem,5vw,4.2rem);
+    color:var(--red);line-height:1;
+  }
+  .stat .label{margin-top:8px;font-weight:600;color:var(--ink)}
+
+  /* ---------- OFFER ---------- */
+  .offer-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:60px}
+  .offer-head h2 span{color:var(--red);font-style:italic;display:block}
+  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .offer-card{
+    background:white;border-radius:var(--radius);padding:40px 32px;
+    transition:.3s;cursor:pointer;text-align:left;
+    border:2px solid transparent;
+  }
+  .offer-card:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:var(--shadow)}
+  .offer-icon{
+    width:88px;height:88px;border-radius:50%;display:grid;place-items:center;
+    margin-bottom:24px;font-size:2.5rem;
+  }
+  .offer-card.o1 .offer-icon{background:var(--pink-soft)}
+  .offer-card.o2 .offer-icon{background:var(--blue-soft)}
+  .offer-card.o3 .offer-icon{background:var(--mustard-soft)}
+  .offer-card.o4 .offer-icon{background:var(--mint-soft)}
+  .offer-card.o5 .offer-icon{background:var(--lilac-soft)}
+  .offer-card.o6 .offer-icon{background:var(--pink-soft)}
+  .offer-card h3{margin-bottom:12px}
+  .offer-card p{font-size:.97rem}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{background:var(--ink);color:var(--cream);padding:120px 0}
+  .gallery-section h2, .gallery-section h3{color:var(--cream)}
+  .gallery-section p{color:rgba(251,246,236,.7)}
+  .gallery-head{text-align:center;margin-bottom:60px}
+  .gallery-head .eyebrow{color:var(--mustard)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:18px}
+  .gal{
+    border-radius:24px;overflow:hidden;display:grid;place-items:center;
+    transition:transform .3s ease;
+  }
+  .gal:hover{transform:scale(1.04)}
+  .g1{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,var(--red),#FF7B6F)}
+  .g2{grid-column:span 2;background:var(--mustard)}
+  .g3{grid-column:span 2;background:var(--mint)}
+  .g4{grid-column:span 2;background:var(--blue)}
+  .g5{grid-column:span 2;background:var(--lilac)}
+  .gal svg{width:60%;height:60%}
+
+  .skills-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:80px}
+  .skill{display:flex;gap:20px;align-items:flex-start}
+  .skill-icon{
+    width:64px;height:64px;border-radius:18px;flex-shrink:0;
+    display:grid;place-items:center;font-size:1.6rem;
+  }
+  .skill.s1 .skill-icon{background:var(--red)}
+  .skill.s2 .skill-icon{background:var(--mustard);color:var(--ink)}
+  .skill.s3 .skill-icon{background:var(--mint);color:var(--ink)}
+  .skill h4{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--cream);margin-bottom:6px}
+  .skill p{font-size:.95rem}
+
+  /* ---------- ACTIVITIES ---------- */
+  .acts-section{position:relative;background:var(--cream)}
+  .acts-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+  .acts-content h2 span{color:var(--red);font-style:italic;display:block}
+  .acts-list{margin-top:38px;display:grid;gap:18px}
+  .act-item{
+    display:flex;align-items:center;gap:18px;padding:22px 26px;
+    background:white;border-radius:20px;transition:all .25s;
+    border:2px solid transparent;cursor:pointer;
+  }
+  .act-item:hover{border-color:var(--red);transform:translateX(8px)}
+  .act-item .bullet{width:38px;height:38px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;flex-shrink:0;font-size:1.2rem}
+  .act-item h4{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem}
+  .acts-visual{position:relative;aspect-ratio:1/1}
+  .acts-visual .why-circle{background:var(--pink)}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-section{background:var(--mustard-soft);position:relative;overflow:hidden}
+  .testi-head{text-align:center;margin-bottom:60px}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .testi-card{
+    background:white;border-radius:var(--radius);padding:34px 30px;
+    position:relative;transition:.3s;
+  }
+  .testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .testi-card .qmark{
+    position:absolute;top:-22px;left:30px;width:54px;height:54px;
+    background:var(--red);border-radius:50%;color:white;display:grid;place-items:center;
+    font-family:'Fraunces',serif;font-size:2rem;font-weight:900;
+  }
+  .testi-stars{color:var(--mustard);margin:14px 0;letter-spacing:2px;font-size:1.1rem}
+  .testi-body{font-size:1rem;color:var(--ink);line-height:1.7;margin-bottom:24px}
+  .testi-author{display:flex;align-items:center;gap:14px}
+  .testi-avatar{width:54px;height:54px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;color:var(--ink)}
+  .testi-name{font-weight:700}
+  .testi-role{font-size:.85rem;color:var(--ink-soft)}
+
+  /* ---------- NEWS ---------- */
+  .news-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;gap:30px;flex-wrap:wrap}
+  .news-head h2 span{color:var(--red);font-style:italic;display:block}
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .news-card{background:white;border-radius:var(--radius);overflow:hidden;transition:.3s;cursor:pointer}
+  .news-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+  .news-img{height:240px;display:grid;place-items:center;position:relative}
+  .news-card.n1 .news-img{background:linear-gradient(135deg,var(--red),#FF9080)}
+  .news-card.n2 .news-img{background:linear-gradient(135deg,var(--mustard),#FFD97B)}
+  .news-card.n3 .news-img{background:linear-gradient(135deg,var(--blue),#A5C9D9)}
+  .news-tag{position:absolute;top:18px;left:18px;background:white;color:var(--red);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.82rem}
+  .news-date-badge{position:absolute;bottom:-18px;right:24px;background:var(--ink);color:white;padding:10px 18px;border-radius:14px;font-weight:700;font-size:.85rem}
+  .news-body{padding:36px 28px 32px}
+  .news-body h3{font-size:1.3rem;margin-bottom:12px}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{padding:90px 0}
+  .newsletter-inner{
+    background:var(--red);border-radius:var(--radius-lg);padding:70px 60px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;
+    position:relative;overflow:hidden;color:white;
+  }
+  .newsletter-inner::before{
+    content:"";position:absolute;width:400px;height:400px;background:rgba(255,255,255,.08);
+    border-radius:50%;top:-150px;right:-100px;
+  }
+  .newsletter-inner::after{
+    content:"";position:absolute;width:250px;height:250px;background:rgba(255,255,255,.08);
+    border-radius:50%;bottom:-100px;left:30%;
+  }
+  .newsletter h2{color:white;margin-bottom:14px}
+  .newsletter p{color:rgba(255,255,255,.85)}
+  .news-form{display:flex;gap:10px;background:white;padding:8px;border-radius:999px;position:relative;z-index:1}
+  .news-form input{flex:1;border:none;outline:none;padding:14px 22px;font-size:1rem;background:transparent;font-family:inherit}
+  .news-form button{background:var(--ink);color:white;padding:14px 28px;border-radius:999px;border:none;font-weight:700;cursor:pointer;font-family:inherit}
+  .news-form button:hover{background:#000}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:rgba(251,246,236,.7);padding:90px 0 30px}
+  footer h4{color:var(--cream);font-family:'Fraunces',serif;font-size:1.15rem;margin-bottom:20px}
+  footer p, footer a{color:rgba(251,246,236,.65);font-size:.97rem;line-height:2}
+  footer a:hover{color:var(--mustard)}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:60px}
+  .footer-logo{display:flex;align-items:center;gap:14px;color:var(--cream);font-family:'Fraunces',serif;font-size:1.4rem;font-weight:800;margin-bottom:20px}
+  .footer-logo .logo-mark{background:var(--red)}
+  .socials{display:flex;gap:12px;margin-top:22px}
+  .socials a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:.2s}
+  .socials a:hover{background:var(--red);color:white;transform:translateY(-3px)}
+  .footer-bottom{padding-top:30px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.88rem;color:rgba(255,255,255,.45)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1024px){
+    .programs-grid{grid-template-columns:repeat(2,1fr)}
+    .offer-grid, .news-grid, .testi-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-row{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:880px){
+    .nav-links{display:none;position:absolute;top:96px;left:0;right:0;background:var(--cream);flex-direction:column;padding:24px;gap:18px;box-shadow:var(--shadow)}
+    .nav-links.open{display:flex}
+    .hamburger{display:block}
+    .hero-inner, .why-grid, .offer-head, .acts-grid, .newsletter-inner{grid-template-columns:1fr;gap:50px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .g1, .g2, .g3, .g4, .g5{grid-column:span 1;grid-row:span 1}
+    .skills-row{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .newsletter-inner{padding:50px 30px}
+  }
+  @media (max-width:560px){
+    .programs-grid, .offer-grid, .news-grid, .testi-grid{grid-template-columns:1fr}
+    .stats-row{grid-template-columns:1fr;gap:36px}
+    .footer-grid{grid-template-columns:1fr}
+    .news-form{flex-direction:column;background:transparent;padding:0}
+    .news-form input{background:white;border-radius:999px;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5 12 2"/></svg>
+      </div>
+      St James CE
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#classes">Classes</a>
+      <a href="#news">News</a>
+      <a href="#contact" class="btn btn-red">Get Started</a>
+    </div>
+    <button class="hamburger" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="eyebrow">Welcome to St James CE Primary</div>
+        <h1>
+          Learn, Play<br>
+          and <span class="underline">Shine!
+            <svg viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M2 14 Q 50 -2 100 8 T 198 6" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+        <p class="lede">A loving Church of England primary school in Handsworth, Birmingham — where every child is known by name, loved deeply and inspired to let their light shine.</p>
+        <div class="hero-ctas">
+          <a href="#about" class="btn btn-red">Learn More →</a>
+          <a href="#contact" class="arrow-pill">Book a school tour</a>
+        </div>
+      </div>
+
+      <div class="hero-scene">
+        <div class="hero-circle"></div>
+
+        <!-- Center kid character -->
+        <div class="hero-kid">
+          <svg width="65%" height="65%" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- shadow -->
+            <ellipse cx="120" cy="270" rx="80" ry="8" fill="rgba(0,0,0,.15)"/>
+            <!-- legs -->
+            <rect x="95" y="200" width="22" height="60" rx="11" fill="#1E1B2C"/>
+            <rect x="123" y="200" width="22" height="60" rx="11" fill="#1E1B2C"/>
+            <!-- shoes -->
+            <ellipse cx="106" cy="262" rx="18" ry="8" fill="#FBF6EC"/>
+            <ellipse cx="134" cy="262" rx="18" ry="8" fill="#FBF6EC"/>
+            <!-- body -->
+            <path d="M70 130 Q70 110 90 105 L150 105 Q170 110 170 130 L172 210 Q120 224 68 210 Z" fill="#FBF6EC"/>
+            <!-- overall straps -->
+            <rect x="98" y="105" width="12" height="40" fill="#F2C94C"/>
+            <rect x="130" y="105" width="12" height="40" fill="#F2C94C"/>
+            <!-- arm -->
+            <path d="M70 140 Q50 160 55 185 Q60 200 78 198" fill="#FFE3D0" stroke="#1E1B2C" stroke-width="2"/>
+            <path d="M170 140 Q190 160 185 185 Q180 200 162 198" fill="#FFE3D0" stroke="#1E1B2C" stroke-width="2"/>
+            <!-- head -->
+            <circle cx="120" cy="76" r="48" fill="#FFE3D0"/>
+            <!-- hair -->
+            <path d="M72 76 Q70 28 120 24 Q170 28 168 76 L162 56 Q148 38 120 38 Q92 38 78 56 Z" fill="#3D2817"/>
+            <path d="M78 56 Q88 50 100 56 L92 70 Z" fill="#3D2817"/>
+            <!-- eyes -->
+            <circle cx="104" cy="80" r="4" fill="#1E1B2C"/>
+            <circle cx="136" cy="80" r="4" fill="#1E1B2C"/>
+            <circle cx="105" cy="79" r="1.2" fill="white"/>
+            <circle cx="137" cy="79" r="1.2" fill="white"/>
+            <!-- cheeks -->
+            <circle cx="92" cy="92" r="6" fill="#FF9090" opacity=".65"/>
+            <circle cx="148" cy="92" r="6" fill="#FF9090" opacity=".65"/>
+            <!-- mouth -->
+            <path d="M108 100 Q120 112 132 100" stroke="#1E1B2C" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- book in hand -->
+            <rect x="84" y="170" width="72" height="50" rx="4" fill="#E84545" stroke="#1E1B2C" stroke-width="2.5"/>
+            <line x1="120" y1="170" x2="120" y2="220" stroke="#1E1B2C" stroke-width="2"/>
+            <line x1="92" y1="185" x2="116" y2="185" stroke="white" stroke-width="1.5"/>
+            <line x1="92" y1="195" x2="114" y2="195" stroke="white" stroke-width="1.5"/>
+            <line x1="124" y1="185" x2="148" y2="185" stroke="white" stroke-width="1.5"/>
+            <line x1="124" y1="195" x2="146" y2="195" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- floating doodles -->
+        <div class="float-thing fa">
+          <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" fill="#F2C94C"/>
+            <path d="M30 36 Q40 50 50 36" stroke="#1E1B2C" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="30" cy="30" r="3" fill="#1E1B2C"/>
+            <circle cx="50" cy="30" r="3" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <div class="float-thing fb">
+          <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+            <path d="M20 80 L20 35 Q20 20 35 20 L65 20 Q80 20 80 35 L80 80 Z" fill="#B8DCEB"/>
+            <path d="M20 35 L50 12 L80 35" fill="#1E1B2C"/>
+            <rect x="42" y="50" width="16" height="30" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <div class="float-thing fc">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" fill="#C8E6C5"/>
+            <path d="M40 14 L46 34 L66 36 L50 48 L56 68 L40 56 L24 68 L30 48 L14 36 L34 34 Z" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <div class="float-thing fd">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="60" rx="36" ry="32" fill="#F8C4C0"/>
+            <ellipse cx="38" cy="55" rx="5" ry="6" fill="#1E1B2C"/>
+            <ellipse cx="62" cy="55" rx="5" ry="6" fill="#1E1B2C"/>
+            <ellipse cx="50" cy="72" rx="6" ry="4" fill="#1E1B2C"/>
+            <path d="M22 36 Q30 24 38 36" fill="#F8C4C0"/>
+            <path d="M62 36 Q70 24 78 36" fill="#F8C4C0"/>
+          </svg>
+        </div>
+        <div class="float-thing fe">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <rect x="6" y="20" width="48" height="32" rx="6" fill="#E84545"/>
+            <rect x="6" y="14" width="48" height="10" rx="3" fill="#C73838"/>
+            <circle cx="18" cy="36" r="3" fill="white"/>
+            <circle cx="30" cy="36" r="3" fill="white"/>
+            <circle cx="42" cy="36" r="3" fill="white"/>
+          </svg>
+        </div>
+
+        <svg class="star-doodle s1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 10 L15.5 14.5 L17 21 L12 17.5 L7 21 L8.5 14.5 L3 10 L10 9 Z"/></svg>
+        <svg class="star-doodle s2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 10 L15.5 14.5 L17 21 L12 17.5 L7 21 L8.5 14.5 L3 10 L10 9 Z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Let Your Light Shine <span class="dot"></span> Matthew 5:16 <span class="dot"></span> Faith • Family • Future <span class="dot"></span> Loved by 400+ Children <span class="dot"></span> Established 1851 <span class="dot"></span></span>
+    <span>Let Your Light Shine <span class="dot"></span> Matthew 5:16 <span class="dot"></span> Faith • Family • Future <span class="dot"></span> Loved by 400+ Children <span class="dot"></span> Established 1851 <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="programs-head">
+      <div class="eyebrow">Our curriculum</div>
+      <h2><span>Discover our</span><span class="accent">enriching programs</span></h2>
+      <svg class="squiggle" viewBox="0 0 120 14"><path d="M2 7 Q 20 2 40 7 T 80 7 T 118 7"/></svg>
+      <p>A broad, ambitious curriculum where every child explores, questions and grows — from your very first day in Reception through to a confident Year 6 leaver.</p>
+    </div>
+
+    <div class="programs-grid">
+      <a href="#" class="prog-card c1">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <rect x="20" y="30" width="60" height="50" rx="4" fill="#E84545"/>
+            <line x1="50" y1="30" x2="50" y2="80" stroke="white" stroke-width="3"/>
+            <path d="M26 42 L46 38 M26 50 L46 46 M26 58 L46 54 M54 38 L74 42 M54 46 L74 50 M54 54 L74 58" stroke="white" stroke-width="1.5"/>
+            <circle cx="78" cy="22" r="10" fill="#F2C94C"/>
+          </svg>
+        </div>
+        <h3>Early Years</h3>
+        <p>A magical first step into school life, full of play, story and wonder.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c2">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#B8DCEB"/>
+            <text x="50" y="62" text-anchor="middle" font-family="Fraunces,serif" font-size="34" font-weight="900" fill="#1E1B2C">Aa</text>
+          </svg>
+        </div>
+        <h3>Phonics & Reading</h3>
+        <p>Daily phonics, banded books and a love of stories that lasts a lifetime.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c3">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#F2C94C"/>
+            <text x="50" y="62" text-anchor="middle" font-family="Fraunces,serif" font-size="32" font-weight="900" fill="#1E1B2C">123</text>
+          </svg>
+        </div>
+        <h3>Maths Mastery</h3>
+        <p>Concrete, pictorial, abstract — building confident young mathematicians.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c4">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#C8E6C5"/>
+            <path d="M50 22 Q42 38 50 50 Q58 38 50 22Z" fill="#1E1B2C"/>
+            <path d="M50 22 Q50 14 60 14 Q60 24 50 22Z" fill="#E84545"/>
+            <ellipse cx="50" cy="72" rx="8" ry="4" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <h3>Science & Nature</h3>
+        <p>Hands-on investigations and weekly Forest School in our outdoor classroom.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c5">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#D9CFEB"/>
+            <path d="M30 60 Q50 30 70 60" stroke="#1E1B2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="36" cy="62" r="6" fill="#E84545"/>
+            <circle cx="64" cy="62" r="6" fill="#F2C94C"/>
+            <circle cx="50" cy="52" r="4" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <h3>Music & Choir</h3>
+        <p>Whole-class instrument lessons, choir, and an annual cathedral concert.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c6">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#F8C4C0"/>
+            <path d="M50 32 c -10 -14 -32 -8 -28 12 c 4 18 28 24 28 24 c 0 0 24 -6 28 -24 c 4 -20 -18 -26 -28 -12z" fill="#E84545"/>
+          </svg>
+        </div>
+        <h3>RE & Worship</h3>
+        <p>Daily collective worship and termly services at our parish church.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c7">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#B8DCEB"/>
+            <path d="M30 70 L40 50 L50 60 L60 30 L70 70 Z" fill="#1E1B2C"/>
+            <circle cx="40" cy="50" r="4" fill="#F2C94C"/>
+            <circle cx="60" cy="30" r="4" fill="#E84545"/>
+          </svg>
+        </div>
+        <h3>PE & Sport</h3>
+        <p>Football, gymnastics, netball, cricket — plus weekly swimming in KS2.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+
+      <a href="#" class="prog-card c8">
+        <div class="illus">
+          <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="34" fill="#F2C94C"/>
+            <rect x="32" y="44" width="36" height="22" rx="3" fill="#E84545"/>
+            <rect x="38" y="48" width="6" height="6" fill="white"/>
+            <rect x="48" y="48" width="6" height="6" fill="white"/>
+            <rect x="58" y="48" width="6" height="6" fill="white"/>
+            <rect x="38" y="56" width="24" height="6" fill="white"/>
+          </svg>
+        </div>
+        <h3>Art & Design</h3>
+        <p>Paint, sculpt, print and create — termly gallery exhibitions for parents.</p>
+        <span class="arrow-pill">Read More →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY MATTERS -->
+<section class="why-section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-circle">
+          <!-- Cute animal mascot -->
+          <svg class="cow-illus" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- body -->
+            <ellipse cx="120" cy="150" rx="80" ry="64" fill="#FBF6EC"/>
+            <!-- spots -->
+            <ellipse cx="78" cy="140" rx="18" ry="14" fill="#1E1B2C"/>
+            <ellipse cx="160" cy="160" rx="20" ry="16" fill="#1E1B2C"/>
+            <ellipse cx="140" cy="120" rx="12" ry="10" fill="#1E1B2C"/>
+            <!-- head -->
+            <ellipse cx="120" cy="100" rx="58" ry="52" fill="#FBF6EC"/>
+            <!-- ears -->
+            <ellipse cx="70" cy="74" rx="14" ry="18" fill="#F8C4C0" transform="rotate(-30 70 74)"/>
+            <ellipse cx="170" cy="74" rx="14" ry="18" fill="#F8C4C0" transform="rotate(30 170 74)"/>
+            <!-- horns -->
+            <path d="M88 56 Q80 42 84 32" stroke="#1E1B2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M152 56 Q160 42 156 32" stroke="#1E1B2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- snout -->
+            <ellipse cx="120" cy="120" rx="32" ry="22" fill="#F8C4C0"/>
+            <ellipse cx="108" cy="118" rx="3" ry="5" fill="#1E1B2C"/>
+            <ellipse cx="132" cy="118" rx="3" ry="5" fill="#1E1B2C"/>
+            <!-- eyes -->
+            <circle cx="100" cy="90" r="5" fill="#1E1B2C"/>
+            <circle cx="140" cy="90" r="5" fill="#1E1B2C"/>
+            <circle cx="101" cy="89" r="1.5" fill="white"/>
+            <circle cx="141" cy="89" r="1.5" fill="white"/>
+            <!-- smile -->
+            <path d="M112 132 Q120 138 128 132" stroke="#1E1B2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- legs -->
+            <rect x="86" y="200" width="14" height="20" fill="#1E1B2C"/>
+            <rect x="140" y="200" width="14" height="20" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <div class="float-thing cow1">
+          <svg width="70" height="70" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="#E84545"/>
+            <path d="M40 18 L46 36 L64 38 L50 50 L54 68 L40 58 L26 68 L30 50 L16 38 L34 36 Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="float-thing cow2">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="#FBF6EC" stroke="#1E1B2C" stroke-width="3"/>
+            <path d="M22 40 L32 50 L58 28" stroke="#1E1B2C" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="why-content">
+        <div class="eyebrow">Why St James</div>
+        <h2>Why early <span>education matters</span></h2>
+        <p>The first years of school shape a child for life. At St James, we don't just teach lessons — we nurture curious minds, kind hearts and confident voices. Rooted in Christian values, we celebrate every child's God-given uniqueness and help them discover what they can become.</p>
+        <a href="#contact" class="btn btn-red">Join our family →</a>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="num">14</div><div class="label">Year groups & classes</div></div>
+      <div class="stat"><div class="num">28</div><div class="label">Brilliant teachers</div></div>
+      <div class="stat"><div class="num">420</div><div class="label">Happy pupils</div></div>
+      <div class="stat"><div class="num">175</div><div class="label">Years of love & learning</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="classes">
+  <div class="container">
+    <div class="offer-head">
+      <div>
+        <div class="eyebrow">What we offer</div>
+        <h2>So much more <span>than lessons</span></h2>
+      </div>
+      <div>
+        <p>From breakfast club to forest school, every day at St James is filled with opportunities to grow, create and discover something new.</p>
+        <a href="#" class="btn btn-ink" style="margin-top:18px">View All Activities →</a>
+      </div>
+    </div>
+
+    <div class="offer-grid">
+      <div class="offer-card o1">
+        <div class="offer-icon">🎨</div>
+        <h3>Art & Crafts</h3>
+        <p>Daily creative time, dedicated art studio, and termly exhibitions for proud parents.</p>
+      </div>
+      <div class="offer-card o2">
+        <div class="offer-icon">📚</div>
+        <h3>Reading Champions</h3>
+        <p>One-to-one reading, daily story time, and a library brimming with new adventures.</p>
+      </div>
+      <div class="offer-card o3">
+        <div class="offer-icon">🌳</div>
+        <h3>Forest School</h3>
+        <p>Weekly outdoor learning, den building, and connecting with the natural world.</p>
+      </div>
+      <div class="offer-card o4">
+        <div class="offer-icon">🎵</div>
+        <h3>Music & Choir</h3>
+        <p>Whole-class instruments, school choir, and our beloved annual nativity.</p>
+      </div>
+      <div class="offer-card o5">
+        <div class="offer-icon">🎉</div>
+        <h3>Trips & Events</h3>
+        <p>At least one trip per term, plus museums, theatres and residentials in KS2.</p>
+      </div>
+      <div class="offer-card o6">
+        <div class="offer-icon">🍎</div>
+        <h3>Healthy Eating</h3>
+        <p>Fresh, hot meals cooked on-site daily and a free fruit snack for every child.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-head">
+      <div class="eyebrow">A peek inside</div>
+      <h2>Moments from <span style="color:var(--mustard);font-style:italic">our school</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal g1">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="40" r="22" fill="#FBF6EC"/>
+          <path d="M28 84 Q28 64 50 64 Q72 64 72 84 Z" fill="#FBF6EC"/>
+          <circle cx="42" cy="38" r="3" fill="#1E1B2C"/>
+          <circle cx="58" cy="38" r="3" fill="#1E1B2C"/>
+          <path d="M42 48 Q50 56 58 48" stroke="#1E1B2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="gal g2">
+        <svg viewBox="0 0 100 100" fill="none">
+          <rect x="30" y="30" width="40" height="50" rx="4" fill="#1E1B2C"/>
+          <rect x="34" y="34" width="32" height="38" fill="#FBF6EC"/>
+          <line x1="38" y1="42" x2="62" y2="42" stroke="#1E1B2C" stroke-width="2"/>
+          <line x1="38" y1="50" x2="62" y2="50" stroke="#1E1B2C" stroke-width="2"/>
+          <line x1="38" y1="58" x2="58" y2="58" stroke="#1E1B2C" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="gal g3">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M30 70 L50 30 L70 70 Z" fill="#1E1B2C"/>
+          <circle cx="78" cy="28" r="10" fill="#F2C94C"/>
+        </svg>
+      </div>
+      <div class="gal g4">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="30" fill="#1E1B2C"/>
+          <path d="M50 28 L54 46 L72 50 L54 54 L50 72 L46 54 L28 50 L46 46 Z" fill="#FBF6EC"/>
+        </svg>
+      </div>
+      <div class="gal g5">
+        <svg viewBox="0 0 100 100" fill="none">
+          <rect x="28" y="40" width="44" height="32" rx="4" fill="#1E1B2C"/>
+          <path d="M28 40 L50 22 L72 40" fill="#E84545"/>
+          <rect x="44" y="56" width="12" height="16" fill="#FBF6EC"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="skills-row">
+      <div class="skill s1">
+        <div class="skill-icon">⭐</div>
+        <div>
+          <h4>Best Skills</h4>
+          <p>Children leave Year 6 above national average in reading, writing and maths.</p>
+        </div>
+      </div>
+      <div class="skill s2">
+        <div class="skill-icon">📈</div>
+        <div>
+          <h4>97% Attendance</h4>
+          <p>Children love coming to school — and our families know how much we love having them.</p>
+        </div>
+      </div>
+      <div class="skill s3">
+        <div class="skill-icon">🌟</div>
+        <div>
+          <h4>Bright Futures</h4>
+          <p>Confident, kind and curious — our leavers thrive at every secondary school they join.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="acts-section">
+  <div class="container">
+    <div class="acts-grid">
+      <div class="acts-visual">
+        <div class="why-circle">
+          <svg viewBox="0 0 240 240" style="width:75%" xmlns="http://www.w3.org/2000/svg">
+            <!-- two kids playing -->
+            <ellipse cx="120" cy="225" rx="90" ry="8" fill="rgba(0,0,0,.15)"/>
+            <!-- left kid -->
+            <circle cx="80" cy="120" r="32" fill="#FFE3D0"/>
+            <path d="M48 120 Q46 80 80 78 Q114 80 112 120 L108 108 Q98 96 80 96 Q62 96 52 108 Z" fill="#3D2817"/>
+            <circle cx="72" cy="122" r="3" fill="#1E1B2C"/>
+            <circle cx="88" cy="122" r="3" fill="#1E1B2C"/>
+            <path d="M72 132 Q80 140 88 132" stroke="#1E1B2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="56" y="148" width="48" height="60" rx="6" fill="#F2C94C"/>
+            <rect x="64" y="208" width="14" height="18" fill="#1E1B2C"/>
+            <rect x="82" y="208" width="14" height="18" fill="#1E1B2C"/>
+            <!-- right kid -->
+            <circle cx="170" cy="130" r="30" fill="#D2A77A"/>
+            <path d="M140 132 Q138 95 170 92 Q202 95 200 132 L196 116 Q186 105 170 105 Q154 105 144 116 Z" fill="#1E1B2C"/>
+            <circle cx="162" cy="132" r="3" fill="#1E1B2C"/>
+            <circle cx="178" cy="132" r="3" fill="#1E1B2C"/>
+            <path d="M162 142 Q170 150 178 142" stroke="#1E1B2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="146" y="156" width="48" height="58" rx="6" fill="#E84545"/>
+            <rect x="154" y="214" width="14" height="14" fill="#1E1B2C"/>
+            <rect x="172" y="214" width="14" height="14" fill="#1E1B2C"/>
+            <!-- ball -->
+            <circle cx="125" cy="195" r="22" fill="#FBF6EC" stroke="#1E1B2C" stroke-width="2"/>
+            <path d="M104 188 L146 202 M108 178 L143 213 M118 172 L134 218" stroke="#1E1B2C" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="float-thing cow1">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="26" fill="#F2C94C"/>
+            <path d="M30 14 L34 26 L46 28 L36 36 L40 48 L30 40 L20 48 L24 36 L14 28 L26 26 Z" fill="#1E1B2C"/>
+          </svg>
+        </div>
+        <div class="float-thing cow2">
+          <svg width="70" height="70" viewBox="0 0 70 70">
+            <circle cx="35" cy="35" r="30" fill="#B8DCEB"/>
+            <text x="35" y="46" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" fill="#1E1B2C" font-size="26">✏</text>
+          </svg>
+        </div>
+      </div>
+      <div class="acts-content">
+        <div class="eyebrow">Beyond the classroom</div>
+        <h2>Bringing learning <span>to life</span></h2>
+        <p>Every week brings something new — clubs, trips, sports, music, and the everyday wonder of children being children. Here's a taste of life at St James.</p>
+        <div class="acts-list">
+          <div class="act-item">
+            <div class="bullet">⚽</div>
+            <h4>Sports clubs every day after school</h4>
+          </div>
+          <div class="act-item">
+            <div class="bullet">🎭</div>
+            <h4>Termly drama productions on the main stage</h4>
+          </div>
+          <div class="act-item">
+            <div class="bullet">🌱</div>
+            <h4>Eco Council & school gardening club</h4>
+          </div>
+          <div class="act-item">
+            <div class="bullet">🏛️</div>
+            <h4>At least one educational trip per term</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="container">
+    <div class="testi-head">
+      <div class="eyebrow">Parent voices</div>
+      <h2>What our <span style="color:var(--red);font-style:italic">families say</span></h2>
+      <svg class="squiggle" viewBox="0 0 120 14"><path d="M2 7 Q 20 2 40 7 T 80 7 T 118 7"/></svg>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="qmark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-body">From the moment we walked through the door, we felt like family. Our daughter has flourished — she literally skips into school every morning. We couldn't have wished for a kinder, more nurturing start.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AB</div>
+          <div><div class="testi-name">Aisha B.</div><div class="testi-role">Parent of Reception</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="qmark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-body">The teachers at St James genuinely know every child. My son struggled with reading at first and the support he received was incredible — he's now top of his group and adores books.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DM</div>
+          <div><div class="testi-name">David M.</div><div class="testi-role">Parent of Year 2</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="qmark">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-body">Such a warm, joyful school. The Christian values aren't just words on a wall — you feel them in how staff speak to the children, how the children speak to each other. We're so grateful.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PK</div>
+          <div><div class="testi-name">Priya K.</div><div class="testi-role">Parent of Year 4 & 6</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="news-head">
+      <div>
+        <div class="eyebrow">From the school blog</div>
+        <h2>Our latest <span>news</span></h2>
+      </div>
+      <a href="#" class="btn btn-ink">View All News →</a>
+    </div>
+    <div class="news-grid">
+      <article class="news-card n1">
+        <div class="news-img">
+          <span class="news-tag">🏆 Achievement</span>
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <div class="news-date-badge">28 May</div>
+        </div>
+        <div class="news-body">
+          <h3>Year 6 win regional spelling bee 🐝</h3>
+          <p>Our brilliant Year 6 team brought home the trophy after weeks of practice and a nail-biting final round at the Town Hall.</p>
+          <a href="#" class="arrow-pill" style="margin-top:14px">Read More →</a>
+        </div>
+      </article>
+      <article class="news-card n2">
+        <div class="news-img">
+          <span class="news-tag">🎨 Creative</span>
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#1E1B2C" stroke-width="1.4"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <div class="news-date-badge">21 May</div>
+        </div>
+        <div class="news-body">
+          <h3>EYFS minibeast hunt in the garden 🐛</h3>
+          <p>Our youngest learners explored every corner of the school garden — ladybirds, snails and one very brave woodlouse.</p>
+          <a href="#" class="arrow-pill" style="margin-top:14px">Read More →</a>
+        </div>
+      </article>
+      <article class="news-card n3">
+        <div class="news-img">
+          <span class="news-tag">⛪ Worship</span>
+          <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <div class="news-date-badge">14 May</div>
+        </div>
+        <div class="news-body">
+          <h3>Whole-school Pentecost service ✨</h3>
+          <p>A joyful morning at St James Church with singing, prayer and reflections led by our wonderful Year 4 children.</p>
+          <a href="#" class="arrow-pill" style="margin-top:14px">Read More →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div>
+        <div class="eyebrow" style="color:rgba(255,255,255,.9)">Stay in the loop</div>
+        <h2>Come and visit us</h2>
+        <p style="margin-top:14px;font-size:1.1rem">We'd love to show you around. Pop your email below and Mrs Smith will be in touch to arrange your personal tour.</p>
+      </div>
+      <form class="news-form" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').innerText='✓ Sent!'">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Get In Touch</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5 12 2"/></svg>
+          </div>
+          St James CE Primary
+        </div>
+        <p>Sandwell Road, Handsworth,<br>Birmingham B21 8NH</p>
+        <p style="margin-top:14px"><strong style="color:var(--cream)">📞</strong> 0121 523 5861<br><strong style="color:var(--cream)">✉</strong> enquiry@stjamesce.bham.sch.uk</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>School</h4>
+        <p><a href="#">About Us</a><br><a href="#">Our Staff</a><br><a href="#">Governors</a><br><a href="#">Ofsted Report</a><br><a href="#">Vacancies</a></p>
+      </div>
+      <div>
+        <h4>Parents</h4>
+        <p><a href="#">Term Dates</a><br><a href="#">Letters Home</a><br><a href="#">School Meals</a><br><a href="#">Uniform</a><br><a href="#">Policies</a></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="#news">Latest News</a><br><a href="#">Events</a><br><a href="#">Admissions</a><br><a href="#">FAQ</a><br><a href="#contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 St James CE Primary School. All rights reserved.</span>
+      <span>"Let all that you do be done in Love" — 1 Corinthians 16:14</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const ham = document.getElementById('ham');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
